@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id          String   @id @default(cuid())
+  type        String   // "LOST" | "FOUND"
+  title       String
+  category    String   // "Electronics" | "ID Cards & Wallets" | "Bottles & Accessories" | "Books & Notes" | "Other"
+  location    String
+  description String
+  contactInfo String
+  photoUrl    String?
+  status      String   @default("ACTIVE") // "ACTIVE" | "RESOLVED"
+  createdAt   DateTime @default(now())
+
+  @@index([status, createdAt])
+  @@index([type])
+  @@index([category])
+}
