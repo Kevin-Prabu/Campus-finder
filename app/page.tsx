@@ -37,20 +37,20 @@ async function InitialDirectory() {
 
 function DirectoryFallback() {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="border-b border-slate-200 bg-white px-6 py-3.5">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      <div className="border-b border-slate-200 bg-white px-6 py-3.5 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="h-9 w-36 animate-pulse rounded-lg bg-slate-100" />
-          <div className="h-9 w-28 animate-pulse rounded-lg bg-slate-100" />
+          <div className="h-9 w-36 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
         </div>
       </div>
       <div className="mx-auto max-w-6xl px-6 py-8">
-        <div className="mb-6 h-14 animate-pulse rounded-xl border border-slate-200 bg-white" />
+        <div className="mb-6 h-14 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-80 animate-pulse rounded-xl border border-slate-200 bg-white"
+              className="h-80 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
             />
           ))}
         </div>

@@ -14,6 +14,7 @@ import { CampusItem, ITEM_CATEGORIES } from "@/lib/constants";
 import { ItemCard } from "./ItemCard";
 import { LightboxModal } from "./LightboxModal";
 import { PostItemModal } from "./PostItemModal";
+import { ThemeToggle } from "./ThemeProvider";
 
 interface DirectoryCounts {
   active: number;
@@ -141,19 +142,19 @@ export function CampusDirectory({
     debouncedSearch.length > 0;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 transition-colors duration-200 dark:bg-slate-950">
       {/* Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-2xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-2xs dark:bg-slate-100 dark:text-slate-900">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight text-slate-900">
+              <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 CampusFinder
               </h1>
-              <p className="hidden text-[11px] text-slate-500 sm:block">
+              <p className="hidden text-[11px] text-slate-500 sm:block dark:text-slate-400">
                 Campus Lost &amp; Found Directory
               </p>
             </div>
@@ -162,21 +163,21 @@ export function CampusDirectory({
           {/* Quick Search Bar */}
           <div className="order-3 w-full sm:order-2 sm:max-w-sm sm:flex-1">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
               <input
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search items, locations, or notes..."
                 aria-label="Search lost and found items"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pr-8 pl-9 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-slate-400 focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pr-8 pl-9 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-slate-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-500 dark:focus:bg-slate-800"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput("")}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -184,15 +185,18 @@ export function CampusDirectory({
             </div>
           </div>
 
-          {/* Primary + Post Item Button */}
-          <button
-            type="button"
-            onClick={() => setIsPostModalOpen(true)}
-            className="order-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white shadow-2xs transition hover:bg-slate-800 sm:order-3"
-          >
-            <Plus className="h-4 w-4" />
-            Post Item
-          </button>
+          {/* Theme Toggle & Primary + Post Item Button */}
+          <div className="order-2 flex items-center gap-2 sm:order-3">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsPostModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white shadow-2xs transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+            >
+              <Plus className="h-4 w-4" />
+              Post Item
+            </button>
+          </div>
         </div>
       </header>
 
@@ -200,13 +204,13 @@ export function CampusDirectory({
         {/* Top Filter & Tab Bar */}
         <section
           aria-label="Filters"
-          className="mb-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between"
+          className="mb-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between dark:border-slate-800 dark:bg-slate-900"
         >
           {/* Segmented Tabs */}
           <div
             role="tablist"
             aria-label="Filter by item type"
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-1"
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800/80"
           >
             <button
               type="button"
@@ -215,12 +219,12 @@ export function CampusDirectory({
               onClick={() => setActiveTab("ALL")}
               className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 activeTab === "ALL"
-                  ? "bg-white text-slate-900 shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-900 dark:text-slate-100"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
             >
               All Items
-              <span className="rounded-full bg-slate-200/80 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+              <span className="rounded-full bg-slate-200/80 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
                 {counts.active + (showResolved ? counts.resolved : 0)}
               </span>
             </button>
@@ -232,12 +236,12 @@ export function CampusDirectory({
               onClick={() => setActiveTab("LOST")}
               className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 activeTab === "LOST"
-                  ? "bg-white text-slate-900 shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-900 dark:text-slate-100"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
             >
               Lost Items
-              <span className="rounded-full border border-red-200 bg-red-50 px-1.5 py-0.5 text-[11px] font-semibold text-red-700">
+              <span className="rounded-full border border-red-200 bg-red-50 px-1.5 py-0.5 text-[11px] font-semibold text-red-700 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-300">
                 {counts.lost}
               </span>
             </button>
@@ -249,12 +253,12 @@ export function CampusDirectory({
               onClick={() => setActiveTab("FOUND")}
               className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 activeTab === "FOUND"
-                  ? "bg-white text-slate-900 shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-900 dark:text-slate-100"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
             >
               Found Items
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/60 dark:text-emerald-300">
                 {counts.found}
               </span>
             </button>
@@ -263,12 +267,12 @@ export function CampusDirectory({
           {/* Right Controls: Category Dropdown + Show Returned/Claimed Toggle */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 aria-label="Filter by category"
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-slate-400 focus:outline-none"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-slate-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-slate-500"
               >
                 <option value="ALL">All Categories</option>
                 {ITEM_CATEGORIES.map((cat) => (
@@ -279,12 +283,12 @@ export function CampusDirectory({
               </select>
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800">
               <input
                 type="checkbox"
                 checked={showResolved}
                 onChange={(e) => setShowResolved(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 accent-slate-900"
+                className="h-3.5 w-3.5 rounded border-slate-300 accent-slate-900 dark:border-slate-600 dark:accent-slate-100"
               />
               Show Returned/Claimed Items
             </label>
@@ -297,27 +301,27 @@ export function CampusDirectory({
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="h-44 animate-pulse bg-slate-100" />
+                <div className="h-44 animate-pulse bg-slate-100 dark:bg-slate-800" />
                 <div className="space-y-3 p-4">
-                  <div className="h-4 w-24 animate-pulse rounded bg-slate-100" />
-                  <div className="h-5 w-3/4 animate-pulse rounded bg-slate-100" />
-                  <div className="h-3 w-1/2 animate-pulse rounded bg-slate-100" />
-                  <div className="h-12 animate-pulse rounded bg-slate-100" />
+                  <div className="h-4 w-24 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+                  <div className="h-5 w-3/4 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+                  <div className="h-3 w-1/2 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+                  <div className="h-12 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
                 </div>
               </div>
             ))}
           </div>
         ) : items.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               <PackageSearch className="h-6 w-6" />
             </div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               No matching items found
             </h2>
-            <p className="mt-1 max-w-md text-sm text-slate-500">
+            <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
               {hasActiveFilters
                 ? "Try clearing your search query or adjusting the category and status filters."
                 : "There are no lost or found posts yet. Be the first to post an item!"}
@@ -327,7 +331,7 @@ export function CampusDirectory({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   Clear Filters
                 </button>
@@ -335,7 +339,7 @@ export function CampusDirectory({
               <button
                 type="button"
                 onClick={() => setIsPostModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Post Item
